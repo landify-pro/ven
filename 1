@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БЕРИ У НАС × ВЕНТОРИЯ — Контент-стратегия</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --ink:#ffffff;
+    --acid:#e6ff00;
+    --muted:#8a8a8a;
+    --line:#1f1f1f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    overflow-x:hidden;
+    cursor:default;
+  }
+  ::selection{background:var(--acid);color:#000}
+
+  /* NOISE BG */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    pointer-events:none;
+    z-index:999;
+    mix-blend-mode:overlay;
+    opacity:.5;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;
+    padding:20px 40px;
+    display:flex;justify-content:space-between;align-items:center;
+    z-index:100;
+    mix-blend-mode:difference;
+  }
+  .logo{
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;font-size:14px;
+    letter-spacing:-0.02em;
+    color:#fff;
+  }
+  .logo span{color:var(--acid)}
+  .nav-links{display:flex;gap:28px;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;color:#fff}
+  .nav-links a{color:inherit;text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--acid)}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    padding:140px 40px 80px;
+    position:relative;
+    display:flex;flex-direction:column;justify-content:center;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--acid);
+    margin-bottom:30px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-kicker::before{
+    content:"";width:40px;height:1px;background:var(--acid);
+  }
+  .hero h1{
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;
+    font-size:clamp(48px,9vw,160px);
+    line-height:.9;
+    letter-spacing:-0.04em;
+    text-transform:uppercase;
+  }
+  .hero h1 .x{color:var(--acid);font-style:italic;display:inline-block;animation:spin 8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero h1 .outline{
+    -webkit-text-stroke:2px var(--ink);
+    color:transparent;
+  }
+  .hero-sub{
+    margin-top:40px;
+    max-width:700px;
+    font-size:18px;
+    color:#bbb;
+    line-height:1.6;
+  }
+  .hero-sub b{color:var(--acid);font-weight:700}
+
+  .hero-tags{
+    margin-top:50px;
+    display:flex;gap:12px;flex-wrap:wrap;
+  }
+  .tag{
+    padding:8px 18px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    color:#aaa;
+    transition:all .3s;
+  }
+  .tag:hover{border-color:var(--acid);color:var(--acid)}
+
+  /* MARQUEE */
+  .marquee{
+    background:var(--acid);
+    color:#000;
+    padding:22px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:1px solid #000;
+    border-bottom:1px solid #000;
+  }
+  .marquee-track{
+    display:inline-block;
+    animation:scroll 30s linear infinite;
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;
+    font-size:28px;
+    text-transform:uppercase;
+    letter-spacing:-0.02em;
+  }
+  .marquee-track span{margin:0 30px}
+  .marquee-track .dot{color:#000}
+  @keyframes scroll{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+
+  /* SECTIONS */
+  section{padding:120px 40px;border-bottom:1px solid var(--line);position:relative}
+  .container{max-width:1400px;margin:0 auto}
+
+  .sec-head{
+    display:flex;align-items:flex-start;gap:40px;
+    margin-bottom:80px;
+    flex-wrap:wrap;
+  }
+  .sec-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--acid);
+    padding-top:20px;
+    min-width:80px;
+  }
+  .sec-title{
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;
+    font-size:clamp(36px,5vw,72px);
+    line-height:1;
+    letter-spacing:-0.03em;
+    text-transform:uppercase;
+    flex:1;
+  }
+  .sec-title .acid{color:var(--acid)}
+
+  /* GOAL CARD */
+  .goal-card{
+    border:1px solid var(--line);
+    padding:50px;
+    background:#0f0f0f;
+    position:relative;
+    transition:all .4s;
+  }
+  .goal-card:hover{border-color:var(--acid);transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--acid)}
+  .goal-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;text-transform:uppercase;
+    color:var(--acid);margin-bottom:16px;
+  }
+  .goal-text{font-size:20px;line-height:1.5;color:#ddd}
+
+  /* BRAND ARCH */
+  .brands-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:1px solid var(--line);
+  }
+  .brand-card{
+    padding:60px;
+    border-right:1px solid var(--line);
+    transition:background .3s;
+  }
+  .brand-card:last-child{border-right:none}
+  .brand-card:hover{background:#111}
+  .brand-card.yellow{background:var(--acid);color:#000}
+  .brand-card.yellow:hover{background:#d9f100}
+  .brand-name{
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;font-size:40px;
+    line-height:.95;letter-spacing:-0.03em;
+    margin-bottom:20px;text-transform:uppercase;
+  }
+  .brand-role{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;text-transform:uppercase;
+    margin-bottom:30px;opacity:.6;
+  }
+  .brand-desc{font-size:16px;line-height:1.6}
+
+  /* MECHANIC */
+  .mech-list{
+    margin-top:60px;
+    display:grid;gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .mech-item{
+    background:#0a0a0a;
+    padding:32px 40px;
+    display:grid;grid-template-columns:60px 1fr;gap:30px;
+    align-items:center;
+    transition:all .3s;
+  }
+  .mech-item:hover{background:#111}
+  .mech-item:hover .mech-num{color:var(--acid)}
+  .mech-num{
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;font-size:32px;color:#333;
+    transition:color .3s;
+  }
+  .mech-text{font-size:16px;line-height:1.6;color:#ccc}
+  .mech-text b{color:#fff}
+
+  .result-block{
+    margin-top:40px;
+    padding:40px;
+    background:var(--acid);
+    color:#000;
+  }
+  .result-block .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;text-transform:uppercase;
+    margin-bottom:12px;font-weight:700;
+  }
+  .result-block .text{
+    font-family:'Unbounded',sans-serif;
+    font-weight:700;font-size:26px;line-height:1.2;
+    letter-spacing:-0.02em;
+  }
+
+  /* FUNNEL */
+  .funnel{
+    display:grid;gap:40px;margin-top:40px;
+    font-size:17px;line-height:1.7;color:#ccc;max-width:900px;
+  }
+  .funnel p b{color:var(--acid)}
+  .funnel .hl{
+    background:linear-gradient(transparent 60%,var(--acid) 60%);
+    color:#000;padding:0 4px;font-weight:700;
+  }
+
+  /* RUBRICS */
+  .rub-grid{display:grid;gap:2px;background:var(--line)}
+  .rubric{
+    background:#0a0a0a;
+    padding:60px;
+    display:grid;grid-template-columns:180px 1fr;gap:40px;
+    position:relative;transition:background .3s;
+  }
+  .rubric:hover{background:#0f0f0f}
+  .rubric-num{
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;font-size:80px;line-height:.9;
+    color:var(--acid);letter-spacing:-0.04em;
+  }
+  .rubric h3{
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;font-size:32px;
+    text-transform:uppercase;letter-spacing:-0.02em;
+    margin-bottom:8px;line-height:1;
+  }
+  .rubric-sub{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;text-transform:uppercase;
+    color:var(--acid);margin-bottom:24px;
+  }
+  .rubric-body{color:#ccc;font-size:16px;line-height:1.7}
+  .rubric-body p{margin-bottom:16px}
+  .rubric-body b{color:#fff}
+  .rubric-body .quote{
+    border-left:3px solid var(--acid);
+    padding:16px 20px;margin:20px 0;
+    background:#111;font-style:italic;color:#ddd;
+  }
+
+  .meta{
+    display:flex;gap:30px;margin-top:24px;flex-wrap:wrap;
+    padding-top:24px;border-top:1px solid var(--line);
+  }
+  .meta-item{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:#888}
+  .meta-item b{color:var(--acid);display:block;font-size:18px;margin-top:4px;font-family:'Unbounded',sans-serif}
+
+  /* TEAM / BUDGET */
+  .team-intro{
+    font-size:22px;line-height:1.6;color:#ddd;
+    max-width:900px;margin-bottom:60px;
+  }
+  .team-intro b{color:var(--acid)}
+
+  .team-points{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:2px;
+    background:var(--line);margin-bottom:60px;
+  }
+  .tp{background:#0a0a0a;padding:40px}
+  .tp-n{
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--acid);margin-bottom:16px;
+  }
+  .tp p{color:#ccc;line-height:1.6;font-size:15px}
+
+  /* BUDGET TABLE */
+  .budget-block{
+    border:1px solid var(--line);margin-top:40px;
+  }
+  .budget-row{
+    display:grid;grid-template-columns:1fr auto;gap:20px;
+    padding:28px 40px;
+    border-bottom:1px solid var(--line);
+    align-items:center;
+    transition:background .3s;
+  }
+  .budget-row:last-child{border-bottom:none}
+  .budget-row:hover{background:#111}
+  .budget-row.highlight{
+    background:var(--acid);color:#000;
+  }
+  .budget-row.highlight:hover{background:#d9f100}
+  .budget-label{font-size:16px;line-height:1.4}
+  .budget-label b{font-family:'Unbounded',sans-serif;font-weight:900}
+  .budget-price{
+    font-family:'Unbounded',sans-serif;
+    font-weight:900;font-size:28px;
+    letter-spacing:-0.02em;white-space:nowrap;
+  }
+  .budget-row.highlight .budget-price{color:#000}
+  .strike{text-decoration:line-through;opacity:.5}
+
+  /* CTA */
+  .cta{
+    padding:180px 40px;text-align:center;
+    background:var(--acid);color:#000;
+    position:relative;overflow:hidden;
+  }
+  .cta::before{
+    content:"ДЕЛАЕМ? ДЕЛАЕМ? ДЕЛАЕМ?";
+    position:absolute;top:20px;left:0;right:0;
+    font-family:'Unbounded',sans-serif;font-weight:900;
+    font-size:80px;opacity:.1;white-space:nowrap;
+    animation:slideLeft 20s linear infinite;
+  }
+  @keyframes slideLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .cta h2{
+    font-family:'Unbounded',sans-serif;font-weight:900;
+    font-size:clamp(80px,18vw,280px);line-height:.85;
+    letter-spacing:-0.05em;text-transform:uppercase;
+    position:relative;z-index:1;
+  }
+  .cta-btn{
+    display:inline-block;margin-top:50px;
+    padding:24px 60px;
+    background:#000;color:var(--acid);
+    font-family:'Unbounded',sans-serif;font-weight:900;
+    font-size:20px;text-transform:uppercase;
+    letter-spacing:0.05em;text-decoration:none;
+    border:2px solid #000;
+    transition:all .3s;position:relative;z-index:1;
+  }
+  .cta-btn:hover{background:var(--acid);color:#000;transform:translate(-4px,-4px);box-shadow:8px 8px 0 #000}
+
+  footer{
+    padding:40px;text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:#555;text-transform:uppercase;
+    background:#000;
+  }
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav{padding:16px 20px}
+    .nav-links{display:none}
+    section{padding:80px 20px}
+    .hero{padding:100px 20px 60px}
+    .brands-grid{grid-template-columns:1fr}
+    .brand-card{border-right:none;border-bottom:1px solid var(--line);padding:40px}
+    .brand-card:last-child{border-bottom:none}
+    .rubric{grid-template-columns:1fr;padding:40px 24px;gap:20px}
+    .rubric-num{font-size:56px}
+    .team-points{grid-template-columns:1fr}
+    .budget-row{padding:20px 24px;grid-template-columns:1fr}
+    .budget-price{font-size:22px}
+    .goal-card{padding:30px}
+    .mech-item{padding:24px;grid-template-columns:40px 1fr;gap:16px}
+    .mech-num{font-size:22px}
+    .result-block{padding:28px}
+    .result-block .text{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">БЕРИ У НАС <span>×</span> ВЕНТОРИЯ</div>
+  <div class="nav-links">
+    <a href="#arch">01 Архитектура</a>
+    <a href="#rubrics">02 Рубрики</a>
+    <a href="#budget">03 Команда</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-kicker">Контент-стратегия / 2025</div>
+  <h1>
+    БЕРИ<br>
+    У НАС<br>
+    <span class="x">×</span> <span class="outline">ВЕНТОРИЯ</span>
+  </h1>
+  <p class="hero-sub">
+    <b>Глобальная цель:</b> Создание вирального охвата и узнаваемости розничного бренда «БЕРИ У НАС» с последующим знакомством аудитории с производственными мощностями фабрики «ВЕНТОРИЯ».
+  </p>
+  <div class="hero-tags">
+    <div class="tag">Мокьюментари</div>
+    <div class="tag">Aviasales-style</div>
+    <div class="tag">Мемы</div>
+    <div class="tag">AI-контент</div>
+    <div class="tag">Виралка</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>БЕРИ У НАС</span><span class="dot">●</span>
+    <span>ВЕНТОРИЯ</span><span class="dot">●</span>
+    <span>МЕБЕЛЬНЫЕ ПАЦАНЫ</span><span class="dot">●</span>
+    <span>ВИРАЛКА</span><span class="dot">●</span>
+    <span>БЕРИ У НАС</span><span class="dot">●</span>
+    <span>ВЕНТОРИЯ</span><span class="dot">●</span>
+    <span>МЕБЕЛЬНЫЕ ПАЦАНЫ</span><span class="dot">●</span>
+    <span>ВИРАЛКА</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- BLOCK 1 -->
+<section id="arch">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-num">БЛОК 01</div>
+      <h2 class="sec-title">Архитектура брендов<br>и <span class="acid">воронка продаж</span></h2>
+    </div>
+
+    <div class="brands-grid reveal">
+      <div class="brand-card">
+        <div class="brand-name">БЕРИ<br>У НАС</div>
+        <div class="brand-role">// Розница</div>
+        <div class="brand-desc">Дерзкий мемный стартап на языке интернета. Лицо для конечного клиента.</div>
+      </div>
+      <div class="brand-card yellow">
+        <div class="brand-name">ВЕНТОРИЯ</div>
+        <div class="brand-role">// Производство</div>
+        <div class="brand-desc">Российский производитель, который выступает гарантом качества и низкой цены.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:100px" class="reveal">
+      <h3 style="font-family:'Unbounded';font-weight:900;font-size:28px;text-transform:uppercase;letter-spacing:-0.02em;margin-bottom:16px">Механика дистрибуции</h3>
+      <p style="color:#888;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;margin-bottom:10px">Соавторство в рилсах</p>
+      <p style="color:#ccc;font-size:17px;line-height:1.6;max-width:800px">Ни один ролик не выходит просто так. Мы используем перелив трафика между аккаунтами:</p>
+
+      <div class="mech-list">
+        <div class="mech-item">
+          <div class="mech-num">01</div>
+          <div class="mech-text"><b>Ролик про фабрику с Виталей</b> публикуется в соавторстве ВЕНТОРИЯ и аккаунт Виталия.</div>
+        </div>
+        <div class="mech-item">
+          <div class="mech-num">02</div>
+          <div class="mech-text"><b>Креативные ролики и серии из сериала</b> с участием маркетолога Александра — публикуется в аккаунте БЕРИ У НАС и аккаунте Александр.</div>
+        </div>
+        <div class="mech-item">
+          <div class="mech-num">03</div>
+          <div class="mech-text"><b>Знакомство Сергея, Александра и Виталия</b> публикуется в их личные аккаунты и в аккаунты брендов ВЕНТОРИЯ И БЕРИ У НАС.</div>
+        </div>
+      </div>
+
+      <div class="result-block">
+        <div class="label">// Результат</div>
+        <div class="text">Аудитория постоянно циркулирует между личными и корпоративными профилями.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:100px" class="reveal">
+      <h3 style="font-family:'Unbounded';font-weight:900;font-size:28px;text-transform:uppercase;letter-spacing:-0.02em;margin-bottom:30px">Архитектура воронки<br>и <span style="color:var(--acid)">долгосрочное видение</span></h3>
+      <div class="funnel">
+        <p>Верхняя часть воронки — это <b>ролики на максимально широкие охваты</b>. Если видосы будут залетать на широкую аудиторию с названием большими буквами БЕРИ У НАС и ярким логотипом, то это уже будет вызовом для зрителей на то, чтобы перейти и посмотреть, что это за бренд вообще.</p>
+        <p>Мы будем прямыми <span class="hl">конкурентами Aviasales</span> по вот этому ебанутому и дерзкому контенту, который дает охваты. Это долгосрочная стратегия. Мы не рассчитываем, что это стрельнет в первый же месяц (хотя будем стараться так сделать), но как бренд мы в долгосрок <b>переплюнем все мебельные бренды</b>.</p>
+                <p>Сама воронка будет работать уже <b>внутри профиля</b>. Там будут выходить посты, карусели и сторис в хайлайтсы с акциями месяца, наименованиями и переходом на сайт.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE 2 -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>РУБРИКИ КОНТЕНТА</span><span class="dot">●</span>
+    <span>4 НАПРАВЛЕНИЯ</span><span class="dot">●</span>
+    <span>ВИРАЛКА</span><span class="dot">●</span>
+    <span>ОХВАТЫ</span><span class="dot">●</span>
+    <span>РУБРИКИ КОНТЕНТА</span><span class="dot">●</span>
+    <span>4 НАПРАВЛЕНИЯ</span><span class="dot">●</span>
+    <span>ВИРАЛКА</span><span class="dot">●</span>
+    <span>ОХВАТЫ</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- RUBRICS -->
+<section id="rubrics">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-num">БЛОК 02</div>
+      <h2 class="sec-title">Что касается<br><span class="acid">рубрик контента</span></h2>
+    </div>
+
+    <div class="rub-grid">
+
+      <!-- RUBRIC 1 -->
+      <div class="rubric reveal">
+        <div class="rubric-num">01</div>
+        <div>
+          <h3>Рилс сериал</h3>
+          <div class="rubric-sub">// «Мебельные пацаны» — мокьюментари</div>
+          <div class="rubric-body">
+            <p><b>Концепция:</b> История о том, как строится мебельное производство и розница. Бренды ВЕНТОРИЯ и БЕРИ У НАС изначально не знакомы между собой. Мы их познакомим в процессе развития сериала. Например: мебельный бренд только придумался, и сразу Сергей с Александром едут на фабрику, где находится Виталий, чтобы договориться с ним о поставках. У каждого героя своя настоящая роль.</p>
+
+            <p><b>Персонажи:</b></p>
+            <p><b>Александр (Маркетолог БЕРИ У НАС):</b> Накидывает ебанутые идеи. Потом по ним реально выходит контент в БЕРИ У НАС и в ВЕНТОРИИ.</p>
+            <p><b>Сергей (Директор БЕРИ У НАС):</b> Строит серьезную розничную сеть.</p>
+            <p><b>Виталий (Директор ВЕНТОРИЯ):</b> Руководит производством.</p>
+
+            <div class="quote">
+              <b>Пример сюжета:</b> Начинаем прямо с кадра возле производства. Показываем настоящий путь. Александр придумывает абсурдную идею для съемок. Они с Сергеем идут в цех к Виталию. Виталий их гонит, потому что станки еще не настроены. А на следующий день этот абсурдный ролик реально выходит в аккаунте магазина.
+            </div>
+
+            <p>В дальнейшем Александр начинает параллельно работать и с Виталей и аккаунтом ВЕНТОРИЯ — где реально начнет появляться контент. Здесь уже более экспертный про производство, детали, нюансы, где может участвовать в роликах Айк.</p>
+
+            <p><b>Почему необходимо это нам сейчас делать:</b> Цель — показать путь становления мебельной компании. Люди вовлекаются в сериал, ради интереса заходят на сайт посмотреть цены, а также видят, кто и как делает эту мебель. Это мощнейший прогрев перед тем, как производство начнет нормально продавать в середине мая.</p>
+
+            <div class="meta">
+              <div class="meta-item">Частота<b>1 серия / нед</b></div>
+              <div class="meta-item">Герои<b>3 главных</b></div>
+              <div class="meta-item">Формат<b>Мокьюментари</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RUBRIC 2 -->
+      <div class="rubric reveal">
+        <div class="rubric-num">02</div>
+        <div>
+          <h3>Контент в стиле Авиасейлс</h3>
+          <div class="rubric-sub">// Для БЕРИ У НАС</div>
+          <div class="rubric-body">
+            <p><b>Концепция:</b> Контент не про наши цены или конкурентов, а про боли и жизненные ситуации обычных людей дома, где просто как то задействована мебель. Без продажи, чисто на охваты и узнаваемость. В описании за основным текстом ролика просто пишем: <b>Диван Бермуд 14.000р, Пуфик пиф пуф 3500р. Указание на сайт.</b></p>
+
+            <div class="quote">
+              <b>Пример сюжета:</b> Заходит девушка домой и видит, что на диване занимается сексом парочка. Она сильно возмущаясь подбегает к ним и кричит на мужика:<br><br>
+              <b>Она:</b> Это что такое???!!!!<br>
+              <b>Мужик:</b> Что?<br>
+              <b>Она:</b> Мог бы и сказать, что диван новый купил за 2 миллиона! (ладно позже зайду)<br>
+              <b>Девушка с дивана:</b> Это вообще кто?<br>
+              <b>Парень:</b> Я не знаю.
+            </div>
+
+            <p>Или, например, жиза про то, как пульт постоянно проваливается в диван и его долго ищут.</p>
+
+            <p><b>Важный момент:</b> таких постановочных скетчей будет не так много. Основная часть — это контент, который делается вообще без съемок.</p>
+
+            <div class="meta">
+              <div class="meta-item">Объём<b>30+ ед / мес</b></div>
+              <div class="meta-item">Цель<b>Охваты</b></div>
+              <div class="meta-item">Тон<b>Дерзкий</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RUBRIC 3 -->
+      <div class="rubric reveal">
+        <div class="rubric-num">03</div>
+        <div>
+          <h3>Мемы и тренды</h3>
+          <div class="rubric-sub">// Быстрая адаптация</div>
+          <div class="rubric-body">
+            <p>Это актуальные мемы в интернете, приколы и тренды, которые можно быстро переделать под нашу нишу прямо из дома.</p>
+
+            <p><b>Почему необходимо это нам сейчас делать:</b> Это дает постоянные огромные охваты. Мы привлекаем внимание <b>наглостью и юмором</b>.</p>
+
+            <div class="meta">
+              <div class="meta-item">Объём<b>Минимум 30 / мес</b></div>
+              <div class="meta-item">Продакшн<b>Из дома</b></div>
+              <div class="meta-item">Скорость<b>Молниеносная</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RUBRIC 4 -->
+      <div class="rubric reveal">
+        <div class="rubric-num">04</div>
+        <div>
+          <h3>ИИ контент</h3>
+          <div class="rubric-sub">// Нейросети × ремейки реклам</div>
+          <div class="rubric-body">
+            <p><b>Концепция:</b> Берем топ самых узнаваемых реклам в мире и через нейросети переделываем развязку про наш диван.</p>
+
+            <p><b>Почему необходимо это нам сейчас делать:</b> Нестандартная картинка <b>пробивает баннерную слепоту</b> и заставляет зрителя досмотреть ролик до конца. Это работает на имидж современного и креативного бренда.</p>
+
+            <div class="meta">
+              <div class="meta-item">Объём<b>4–5 / мес</b></div>
+              <div class="meta-item">Тех<b>AI / нейросети</b></div>
+              <div class="meta-item">Эффект<b>Вау-фактор</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 2 -->
+<section id="budget">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-num">БЛОК 03</div>
+      <h2 class="sec-title">Обоснование<br>команды<br>и <span class="acid">бюджета</span></h2>
+    </div>
+
+    <p class="team-intro reveal">
+      Это <b>минимум того, что нужно сейчас запускать</b>. И бесплатно мы это при всем желании сделать не сможем.
+    </p>
+
+    <div class="team-points reveal">
+      <div class="tp">
+        <div class="tp-n">// 01</div>
+        <p>Александр со всем этим сам в одного не справится. Т.к. много задач и времени на все уйдет. + его супер-сила в том, чтобы собрать вокруг себя команду, которая за минимальные вложения выдаст максимальный результат и сможет расти рядом с ним, со временем превосходя специалистов на рынке.</p>
+      </div>
+      <div class="tp">
+        <div class="tp-n">// 02</div>
+        <p>Его супер-сила — в креативе и генерации идей. Если он будет делать все сам руками — это будет долго, не так качественно, как даже с минимальной командой и при этом будет постоянный запал творить и в долгосрок обходить всех конкурентов.</p>
+      </div>
+      <div class="tp">
+        <div class="tp-n">// 03</div>
+        <p>Маркетинг и тем более контент-маркетинг — это постоянно тест гипотез и на все гипотезы нужны средства. Александр сделает так, чтобы эти средства на тесты были затарчены в минимальном количестве с максимальным результатом.</p>
+      </div>
+      <div class="tp">
+        <div class="tp-n">// 04</div>
+        <p>И поверьте — он выложится на максимум, когда у него у самого будет интерес руководить этим проектом. Поэтому, пока у нас нет бюджета с выручки — вот самая минимальная из всех возможных смет.</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-family:'Unbounded';font-weight:900;font-size:28px;text-transform:uppercase;letter-spacing:-0.02em;margin-bottom:30px">Минимальный набор команды</h3>
+
+      <div class="team-points">
+        <div class="tp">
+          <div class="tp-n">// СММ</div>
+          <p>Которая поможет все создать, оформить, базово упаковать, отснять, монтировать и публиковать. При этом съемка у нас будет на телефон без проф света — качество будет не прям киношное, как хотелось бы.</p>
+        </div>
+        <div class="tp">
+          <div class="tp-n">// АЛЕКСАНДР</div>
+          <p>Будет все продумывать, креативить, помогать в съемке, курировать монтаж, сниматься, планировать контент и строить дальнейшие планы/цели в контенте для всего, что касается брендов компаний и личных брендов + сделает максимум возможного с ИИ контентом.</p>
+        </div>
+      </div>
+
+      <p style="color:#ccc;font-size:18px;line-height:1.6;margin-top:40px;max-width:900px">
+        Два этих человека на первом этапе могут заменить команду продакшна при этом <b style="color:var(--acid)">по самому минимальному прайсу из возможных</b>. На всё это по финансам нужно будет выделить в первый месяц <b style="color:var(--acid)">120т.р.</b>
+      </p>
+    </div>
+
+    <div style="margin-top:80px" class="reveal">
+      <h3 style="font-family:'Unbounded';font-weight:900;font-size:28px;text-transform:uppercase;letter-spacing:-0.02em;margin-bottom:20px">Сравнение с рынком</h3>
+      <p style="color:#888;font-size:15px;margin-bottom:30px">На рынке бесплатно и за процент от будущей выручки никто не согласится это делать. А за деньги это будет стоить примерно столько:</p>
+
+      <div class="budget-block">
+        <div class="budget-row">
+          <div class="budget-label">Отснять рилс сериал <b>(за 6 серий)</b></div>
+          <div class="budget-price strike">≈ 200 000 ₽</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-label">СММ (команда) за такой объем и задачи</div>
+          <div class="budget-price strike">от 100–120 000 ₽/мес</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-label">Прошлая смета — полноценная команда, где каждый профессионально занимается своей ролью <b>(на 100.000р дешевле рынка)</b></div>
+          <div class="budget-price strike">200 000 ₽</div>
+        </div>
+        <div class="budget-row highlight">
+          <div class="budget-label"><b>Настоящее предложение</b> при максимальном сокращении бюджета и команды <b>(на 180–200 000 ₽/мес дешевле рынка)</b></div>
+          <div class="budget-price">120 000 ₽</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Делаем?</h2>
+  <a href="#" class="cta-btn">Погнали →</a>
+</section>
+
+<footer>
+  © БЕРИ У НАС × ВЕНТОРИЯ / Контент-стратегия 2025
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Parallax кислотного X
+  window.addEventListener('scroll', () => {
+    const x = document.querySelector('.hero h1 .x');
+    if (x) {
+      const y = window.scrollY * 0.2;
+      x.style.transform = `translateY(${y}px)`;
+    }
+  });
+</script>
+
+</body>
+</html>
